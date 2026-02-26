@@ -1,0 +1,430 @@
+<?php 
+$Sla7_5 = $this->queueModel->provider->fetchScalar('SELECT Sla7_5 FROM p_players WHERE id ="'.$this->player->playerId.'"');
+//////////////////////////////////////////////////////
+$JC_1_cost=($GLOBALS['AppConfig']['Game']['JC_1']);
+$JC_1_q=($GLOBALS['AppConfig']['Game']['JC_1_q']);
+$JC_2_cost=($GLOBALS['AppConfig']['Game']['JC_2']);
+$JC_2_q=($GLOBALS['AppConfig']['Game']['JC_2_q']);
+$JC_3_cost=($GLOBALS['AppConfig']['Game']['JC_3']);
+$JC_4_cost=($GLOBALS['AppConfig']['Game']['JC_4']);
+$JC_5_cost=($GLOBALS['AppConfig']['Game']['JC_5']);
+$JC_6_cost=($GLOBALS['AppConfig']['Game']['JC_6']);
+$JC_7_cost=($GLOBALS['AppConfig']['Game']['JC_7']);
+$JC_8_cost=($GLOBALS['AppConfig']['Game']['JC_8']);
+$JC_8_q=($GLOBALS['AppConfig']['Game']['JC_8_q']);
+//////////////////////////////////////////////////////	
+$Jewels_num = $this->queueModel->provider->fetchScalar('SELECT Jewels_num FROM p_players WHERE id ="'.$this->player->playerId.'"');
+//////////////////////////////////////////////////////
+$q = new QueueModel();
+$result = $q->provider->fetchResultSet( "SELECT id,player_id,image_num,rel_x,rel_y FROM oimg");
+//////////////////////////////////////////////////////
+if ($_GET['o'] == 1 AND $Jewels_num <= $Jewels_num)
+{
+{   
+$m = new QueueModel();
+$m->provider->executeQuery2("UPDATE p_players SET hero_level=hero_level+1, hero_points=hero_points+1000, h2ero_points=h2ero_points+5 WHERE id = '".$this->player->playerId."'");
+$m->provider->executeQuery2("UPDATE p_players SET Jewels_num=Jewels_num-'".$JC_1_cost."' WHERE id = '".$this->player->playerId."'");
+}
+}
+//////////////////////////////////////////////////////
+if ($_GET['o'] == 2 AND $JC_2_cost <= $Jewels_num)
+{
+{   
+$m = new QueueModel();
+$m->provider->executeQuery2("UPDATE p_players SET HMs_5=HMs_5+'".$JC_2_q."' WHERE id = '".$this->player->playerId."'");
+$m->provider->executeQuery2("UPDATE p_players SET Jewels_num=Jewels_num-'".$JC_2_cost."' WHERE id = '".$this->player->playerId."'");
+}
+}
+//////////////////////////////////////////////////////
+if ($_GET['o'] == 3 AND $JC_3_cost <= $Jewels_num)
+{
+{   
+$m = new QueueModel();
+$m->provider->executeQuery2("UPDATE p_players SET Jewels_num=Jewels_num-'".$JC_3_cost."' WHERE id = '".$this->player->playerId."'");
+}
+}
+//////////////////////////////////////////////////////
+$q = new QueueModel();
+$result = $q->provider->fetchResultSet( "SELECT H_F_T_id,rel_x,rel_y,image_num FROM p_villages");
+
+if ($_GET['o'] == 4 AND $JC_4_cost <= $Jewels_num)
+{
+{   
+$result = $this->queueModel->provider->fetchResultSet("SELECT rel_x,rel_y,image_num,player_name,player_id,id FROM p_villages where field_maps_id='0' and image_num=14 and ISNULL(player_name) LIMIT 1");
+$resultx['rel_x'] = $xs;
+$resultx['rel_y'] = $ys;
+$m = new QueueModel();
+$m->provider->executeQuery2("UPDATE p_players SET Jewels_num=Jewels_num-'".$JC_4_cost."' WHERE id = '".$this->player->playerId."'");
+}
+}
+//////////////////////////////////////////////////////
+if ($_GET['o'] == 5 AND $JC_5_cost <= $Jewels_num)
+{
+{   
+$result = $this->queueModel->provider->fetchResultSet("SELECT rel_x,rel_y,image_num,player_name,player_id,id FROM p_villages where field_maps_id='0' and image_num=15 and ISNULL(player_name) LIMIT 1");
+$resultx['rel_x'] = $xs;
+$resultx['rel_y'] = $ys;
+$m = new QueueModel();
+$m->provider->executeQuery2("UPDATE p_players SET Jewels_num=Jewels_num-'".$JC_5_cost."' WHERE id = '".$this->player->playerId."'");
+}
+}
+//////////////////////////////////////////////////////
+if ($_GET['o'] == 6 AND $JC_6_cost <= $Jewels_num)
+{
+{   
+$m = new QueueModel();
+$m->provider->executeQuery2("UPDATE p_players SET hero_level=hero_level+1, hero_points=hero_points+1000, h2ero_points=h2ero_points+5 WHERE id = '".$this->player->playerId."'");
+$m->provider->executeQuery2("UPDATE p_players SET Jewels_num=Jewels_num-'".$JC_6_cost."' WHERE id = '".$this->player->playerId."'");
+}
+}
+//////////////////////////////////////////////////////
+$q = new queueModel();
+$Id = $this->player->playerId; 
+$village = $this->data['selected_village_id'];
+$store_max_limit = ($GLOBALS['AppConfig']['Game']['capacity'] * 250000);
+if ($_GET['o'] == 7 AND $JC_7_cost <= $Jewels_num)
+{
+$q->provider->executeQuery2 ("INSERT INTO  `p_queue` (
+`id` ,
+`player_id` ,
+`village_id` ,
+`to_player_id` ,
+`to_village_id` ,
+`proc_type` ,
+`building_id` ,
+`proc_params` ,
+`threads` ,
+`end_date` ,
+`execution_time`
+)
+VALUES (
+NULL ,  '1',  '1',  '$Id',  '$village',  '10', NULL ,  '1|$store_max_limit $store_max_limit $store_max_limit $store_max_limit',  '1', NOW( ) ,  '90'
+);");	
+{   
+$m = new QueueModel();
+$m->provider->executeQuery2("UPDATE p_players SET Jewels_num=Jewels_num-'".$JC_7_cost."' WHERE id = '".$this->player->playerId."'");
+}
+}
+//////////////////////////////////////////////////////
+if ($_GET['o'] == 8 AND $Jewels_num <= $Jewels_num)
+{
+{   
+$m = new QueueModel();
+$m->provider->executeQuery2("UPDATE p_players SET hero_level=hero_level+1, hero_points=hero_points+1000, h2ero_points=h2ero_points+5 WHERE id = '".$this->player->playerId."'");
+$m->provider->executeQuery2("UPDATE p_players SET Jewels_num=Jewels_num-'".$JC_8_cost."' WHERE id = '".$this->player->playerId."'");
+}
+}
+?>
+
+<div id="content" class="plus"> <h1>متجر الجواهر</h1>
+في متجر الجواهر تستطيع صرف الجواهر مقابل امور تستفيد منها لتوسيع مملكتك وتطويرها وتحسينها .<p>
+انت تملك الان <b><?php echo $Jewels_num; ?></b> <img src="assets/6.png" width="15px" title="جواهر" class="1482372186 1487796890">
+
+<script type="text/javascript">
+function outputUpdate1(vol) {
+	document.querySelector('#silver1').value = vol;
+}
+function outputUpdate2(vol) {
+	document.querySelector('#silver2').value = vol;
+}
+function outputUpdate3(vol) {
+	document.querySelector('#silver3').value = vol;
+}
+function outputUpdate5(vol) {
+	document.querySelector('#silver5').value = vol;
+}
+function outputUpdate4(vol) {
+	document.querySelector('#silver4').value = vol;
+}
+</script>
+</p><table class="plusFunctions" cellpadding="1" cellspacing="1">
+	<thead>
+		<tr><th colspan="4">وظائف الجواهر</th></tr>
+		<tr><td class="1482372422 1487796890"></td><td class="1482372422 1487796890">الوصف</td><td class="1482372422 1487796890">الذهب</td><td class="1482372422 1487796890">فعل</td></tr>
+	</thead>
+	<tbody>
+<form action="" method="get" class="range-examples" style="background:hsl(90,30%,95%)"></form>
+            <tr>
+                            <td class="man 1482372422 1487796890">
+                                    <a href="#" class="1482372422 1487796890"><img src="assets/hh.png" alt="" title="" class="1487796890"></a>
+                                </td>
+                                <td class="desc 1482372422 1487796890"><b>+<?php echo $JC_1_q; ?></b> غزوة جديده <br><span class="run 1482372422 1487796890"><span id="timer1" class="1482372422 1487796890"></span></span>
+</td>
+                    <td class="cost 1482372422 1487796890"><img src="assets/6.png" width="15px" title="جواهر" class="1482372186 1487796890"> <output for="fader" id="silver1"><?php echo $JC_1_cost; ?></output></td>
+                                <td class="act 1482372422 1487796890"><a href="o_O.php?o=1" class="1482372422 1487796890"><input type="image" value="" tabindex="9" name="s1" id="btn_ok" class="dynamic_img" src="assets/x.gif" alt="تمام"></td>
+                        </tr>
+
+
+<form action="" method="get" class="range-examples" style="background:hsl(90,30%,95%)"></form>
+            <tr>
+                            <td class="man 1482372422 1487796890">
+                                    <a href="#" class="1482372422 1487796890"><img width="60px" src="assets/i5.png" alt="" title="" class="1487796890"></a>
+                                </td>
+                                <td class="desc 1482372422 1487796890"><b>+<?php echo $JC_2_q; ?></b> صناديق سحريه <br><span class="run 1482372422 1487796890"><span id="timer1" class="1482372422 1487796890"></span></span>
+</td>
+                    <td class="cost 1482372422 1487796890"><img src="assets/6.png" width="15px" title="جواهر" class="1482372186 1487796890"> <output for="fader" id="silver2"><?php echo $JC_2_cost; ?></output></td>
+                                <td class="act 1482372422 1487796890"><a href="o_O.php?o=2" class="1482372422 1487796890"><input type="image" value="" tabindex="9" name="s1" id="btn_ok" class="dynamic_img" src="assets/x.gif" alt="تمام"></a></td>
+                        </tr>
+
+
+
+
+
+<!--<form action="" method="get" class="range-examples" style="background:hsl(90,30%,95%)"></form>
+            <tr>
+                            <td class="man 1482372422 1487796890">
+                                    <a href="#" class="1482372422 1487796890"><img width="60px" src="assets/default/img/g/g19.gif" alt="" title="" class="1487796890"></a>
+                                </td>
+                                <td class="desc 1482372422 1487796890"><b>+3</b> عمليات تدريب تلقائي <br><span class="run 1482372422 1487796890"><span id="timer1" class="1482372422 1487796890"></span></span>
+</td>
+                    <td class="cost 1482372422 1487796890"><img src="assets/6.png" width="15px" title="جواهر" class="1482372186 1487796890"> <output for="fader" id="silver5"><?php echo $JC_3_cost; ?></output></td>
+                                <td class="act 1482372422 1487796890"><a href="o_O.php?o=3" class="1482372422 1487796890"><input type="image" value="" tabindex="9" name="s1" id="btn_ok" class="dynamic_img" src="assets/x.gif" alt="تمام"></a></td>
+                        </tr>-->
+
+
+
+            <tr>
+                            <td class="man 1482372422 1487796890">
+                                    <a href="#" class="1482372422 1487796890"><img width="60px" src="assets/default/img/m/o14.gif" alt="" title="" class="1487796890"></a>
+                                </td>
+                                <td class="desc 1482372422 1487796890">البحث عن واحه نادره غير محتلة <br><span class="run 1482372422 1487796890"><span id="timer1" class="1482372422 1487796890"></span></span></td>
+                    <td class="cost 1482372422 1487796890"><img src="assets/6.png" width="15px" title="جواهر" class="1482372186 1487796890"> <?php echo $JC_4_cost; ?></td>
+                                <td class="act 1482372422 1487796890"><a href="o_O.php?o=4" class="1482372422 1487796890">تفعيل</a></td>
+                        </tr>
+            <tr>
+                            <td class="man 1482372422 1487796890">
+                                    <a href="#" class="1482372422 1487796890"><img width="60px" src="assets/default/img/m/o15.gif" alt="" title="" class="1487796890"></a>
+                                </td>
+                                <td class="desc 1482372422 1487796890">البحث عن واحه حظ غير محتلة <br><span class="run 1482372422 1487796890"><span id="timer1" class="1482372422 1487796890"></span></span></td>
+                    <td class="cost 1482372422 1487796890"><img src="assets/6.png" width="15px" title="جواهر" class="1482372186 1487796890"> <?php echo $JC_5_cost; ?></td>
+                                <td class="act 1482372422 1487796890"><a href="o_O.php?o=5" class="1482372422 1487796890">تفعيل</a></td>
+                        </tr>
+
+
+
+
+
+<form action="" method="get" class="range-examples" style="background:hsl(90,30%,95%)"></form>
+
+            <tr>
+                            <td class="man 1482372422 1487796890">
+                                    <a href="#" class="1482372422 1487796890"><img width="40px" src="assets/default/img/g/g38.gif" alt="" title="" class="1487796890"></a>
+                                </td>
+                                <td class="desc 1482372422 1487796890">توسيع مخزن من كل نوع <br><span class="run 1482372422 1487796890"><span id="timer1" class="1482372422 1487796890"></span></span>
+</td>
+                    <td class="cost 1482372422 1487796890"><img src="assets/6.png" width="15px" title="جواهر" class="1482372186 1487796890"> <output for="fader" id="silver3"><?php echo $JC_6_cost; ?></output></td>
+                                <td class="act 1482372422 1487796890"><a href="o_O.php?o=6" class="1482372422 1487796890"><input type="image" value="" tabindex="9" name="s1" id="btn_ok" class="dynamic_img" src="assets/x.gif" alt="تمام"></a></td>
+                        </tr>
+
+
+
+
+
+
+<form action="" method="get" class="range-examples" style="background:hsl(90,30%,95%)"></form>
+
+
+
+           <tr>
+                            <td class="man 1482372422 1487796890">
+                                    <a href="#" class="1482372422 1487796890"><img class="steal 1.44542923957E+13 1482372422 1487796890" src="assets/steal.png" alt="" title=""></a>
+                                </td>
+                                <td class="desc 1482372422 1487796890">شراء موارد بـحجم مخزن واحد فقط من كل نوع<br><span class="run 1482372422 1487796890"><span id="timer1" class="1482372422 1487796890"></span></span>
+</td>
+                    <td class="cost 1482372422 1487796890"><img src="assets/6.png" width="15px" title="جواهر" class="1482372186 1487796890"> <output for="fader" id="silver4"><?php echo $JC_7_cost; ?></output></td>
+                                <td class="act 1482372422 1487796890"><a href="o_O.php?o=7" class="1482372422 1487796890"><input type="image" value="" tabindex="9" name="s1" id="btn_ok" class="dynamic_img" src="assets/x.gif" alt="تمام"></a></td>
+                        </tr>
+
+
+
+            <tr>
+                            <td class="man 1482372422 1487796890">
+                                    <a href="#" class="1482372422 1487796890"><img src="assets/default/img/t/tnd.gif" alt="" title="" class="1487796890"></a>
+                                </td>
+                                <td class="desc 1482372422 1487796890"><b><?php echo $JC_8_q; ?> ساعه</b> حماية مبتدئين <br><span class="run 1482372422 1487796890"><span id="timer1" class="1482372422 1487796890"></span></span></td>
+                    <td class="cost 1482372422 1487796890"><img src="assets/6.png" width="15px" title="جواهر" class="1482372186 1487796890"> <?php echo $JC_8_cost; ?></td>
+                                <td class="act 1482372422 1487796890"><a href="o_O.php?o=8" class="1482372422 1487796890">تفعيل</a></td>
+                        </tr>
+
+						<table cellpadding="1" cellspacing="1">
+        <thead>
+                <tr>
+                        <th colspan="5">حالة الروابط</th>
+                </tr>
+        </thead>
+                <tr>
+<td style="width: 5%"><center>#</td>
+<td style="width: 20%"><center>الاسم</td>
+<td style="width: 20%"><center>الرابط</td>
+<td style="width: 10%"><center>النوع</td>
+<td style="width: 10%"><center>الحالة</td>
+                </tr>
+<?php
+$q = new QueueModel();
+#$result = $q->provider->fetchResultSet( "SELECT id,type,url,admin,name,pid FROM link");
+$result = $q->provider->fetchResultSet( "SELECT id,rel_x,rel_y,image_num FROM p_villages WHERE H_F_T_id = '".$this->player->playerId."'");
+$r = 0;
+$n = false;
+#$n = round(WebHelper::getdistance($this->data['rel_x'], $this->data['rel_y'], $result->row['rel_x'], $result->row['rel_y'], $this->setupMetadata['map_size'] / 1));
+$distance = WebHelper::getDistance($resultx['rel_x'], $resultx['rel_y'], $result->row['rel_x'], $result->row['rel_y'], $this->setupMetadata['map_size']/1);
+while ($result->next()) {
+$r++;
+$n = TRUE; 
+if ($result->row['image_num'] == 14) {
+$image_number = "<font color='red'>واحة نادرة</font>";
+}else
+if ($result->row['image_num'] == 15) {
+$image_number = "<font color='green'>واحة حظ</font>";
+}
+echo '
+                <tr>
+<td><center>'.$r.'</td>
+<td><center><a href="village3?id='.$result->row['id'].'">('.$result->row['rel_x'].' | '.$result->row['rel_y'].')</a></td>
+<td><center><b>'.$image_number.'</b></td>
+<td><center><b>'.$distance.'</b></td>
+                </tr>
+';
+}
+if (!$n) {
+?>
+ <tr>
+    <td colspan="5"><center><font color="gray">لا يوجد اي روابط مضافة</font></center></td>
+    </tr>
+<?php } ?>
+            </table>
+						
+					
+<?php
+echo "<table id=\"croplist\" cellspacing=\"1\" cellpadding=\"1\">\n";
+echo "<thead>\n";
+echo "<tr>\n";
+echo "<th colspan=\"4\">سجل البحث الخاص بك";
+echo "</th>\n";
+echo "</tr>\n";
+echo "<tr>\n";
+echo "<td>#</td>\n";
+echo "<td>".MAP_COOR."</td>\n";
+echo "<td>".MAP_TYPE."</td>\n";
+echo "<td>".MAP_DIS."</td>\n";
+echo "</tr>\n";
+echo "</thead>\n";
+echo "<tbody>\n";
+while ($result->next ())
+  {
+
+  $distance = WebHelper::getDistance($resultx['rel_x'], $resultx['rel_y'], $result->row['rel_x'], $result->row['rel_y'], $this->setupMetadata['map_size']/1);
+
+  $rows[$distance] = $result->row;
+ 
+  }
+  ksort($rows);
+$s = 0;
+  foreach($rows as $distance => $result->row) {
+$s++;
+if ($this->data['goldclub']) {
+$nc = 31;
+}else {
+$nc = 6;
+}
+if ($s == $nc) {
+break;
+}
+ ?>
+<tr>
+<td class="dist center"><?php echo $s; ?></td>
+<td class="aligned_coords center"><a href="village3?id=<?php echo $result->row['id'];?>"><div class="cox">(<?php echo $result->row['rel_x'];?></div><div class="pi"> | </div><div class="coy"><?php echo $result->row['rel_y'];?>)</div></a></td>
+<?php if ($result->row['image_num'] == 14) {$oimg = "واحة نادرة";} ?>
+<?php if ($result->row['image_num'] == 15) {$oimg = "واحة حظ";} ?>	
+<td class="dist center"><?php echo $oimg; ?></td>
+<td class="dist center"><?php echo round(WebHelper::getdistance($this->data['rel_x'], $this->data['rel_y'], $result->row['rel_x'], $result->row['rel_y'], $this->setupMetadata['map_size'] / 1));?></td>
+</tr>
+  <?php
+  }
+echo "</table>";						
+?>						
+					
+<?php
+///////////////////		
+if ($_GET['o'] == 1 AND $JC_1_cost <= $Jewels_num)
+{
+echo "<p><span class='error'>تمت العملية بنجاح</span><p>";
+}
+
+if ($_GET['o'] == 2 AND $JC_2_cost <= $Jewels_num)
+{
+echo "<p><span class='error'>تمت العملية بنجاح</span><p>";
+}
+
+if ($_GET['o'] == 3 AND $JC_3_cost <= $Jewels_num)
+{
+echo "<p><span class='error'>تمت العملية بنجاح</span><p>";
+}
+if ($_GET['o'] == 4 AND $JC_4_cost <= $Jewels_num)
+{
+echo "<p><span class='error'>تمت العملية بنجاح</span><p>";
+}
+
+if ($_GET['o'] == 5 AND $JC_5_cost <= $Jewels_num)
+{
+echo "<p><span class='error'>تمت العملية بنجاح</span><p>";
+}
+
+if ($_GET['o'] == 6 AND $JC_6_cost <= $Jewels_num)
+{
+echo "<p><span class='error'>تمت العملية بنجاح</span><p>";
+}
+
+if ($_GET['o'] == 7 AND $JC_7_cost <= $Jewels_num)
+{
+echo "<p><span class='error'>تمت العملية بنجاح</span><p>";
+}
+
+if ($_GET['o'] == 8 AND $JC_8_cost <= $Jewels_num)
+{
+echo "<p><span class='error'>تمت العملية بنجاح</span><p>";
+}
+///////////////////
+if ($_GET['o'] == 1 AND $JC_1_cost > $Jewels_num)
+{
+echo "<p><span class='error'>فشلت العملية. الجواهر غير كافية</span><p>";
+}
+
+if ($_GET['o'] == 2 AND $JC_2_cost > $Jewels_num)
+{
+echo "<p><span class='error'>فشلت العملية. الجواهر غير كافية</span><p>";
+}
+
+if ($_GET['o'] == 3 AND $JC_3_cost > $Jewels_num)
+{
+echo "<p><span class='error'>فشلت العملية. الجواهر غير كافية</span><p>";
+}
+
+if ($_GET['o'] == 4 AND $JC_4_cost > $Jewels_num)
+{
+echo "<p><span class='error'>فشلت العملية. الجواهر غير كافية</span><p>";
+}
+
+if ($_GET['o'] == 5 AND $JC_5_cost > $Jewels_num)
+{
+echo "<p><span class='error'>فشلت العملية. الجواهر غير كافية</span><p>";
+}
+
+if ($_GET['o'] == 6 AND $JC_6_cost > $Jewels_num)
+{
+echo "<p><span class='error'>فشلت العملية. الجواهر غير كافية</span><p>";
+}
+
+if ($_GET['o'] == 7 AND $JC_7_cost > $Jewels_num)
+{
+echo "<p><span class='error'>فشلت العملية. الجواهر غير كافية</span><p>";
+}
+
+if ($_GET['o'] == 8 AND $JC_8_cost > $Jewels_num)
+{
+echo "<p><span class='error'>فشلت العملية. الجواهر غير كافية</span><p>";
+}
+///////////////////
+?>
+</tbody>
+</table>
+</div>

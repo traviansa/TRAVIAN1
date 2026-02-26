@@ -1,0 +1,279 @@
+<?php
+##############################
+##    Coded By Alabhawi     ##
+##    Skype :  Alabhawi     ##
+##    Phone : 0551602924    ##
+##############################
+echo "<h2>";
+echo LANGUI_CUSTBU_M_DROP;
+echo ":</h2>\r\n<p>";
+echo LANGUI_CUSTBU_M_DROPDESC;
+echo ".</p>\r\n";
+if ( isset( $this->queueModel->tasksInQueue[QS_BUILD_DROP] ) )
+{
+    $qtask = $this->queueModel->tasksInQueue[QS_BUILD_DROP][0];
+    echo "<table cellpadding=\"1\" cellspacing=\"1\" id=\"demolish\">\r\n\t<tbody>\r\n\t\t<tr>\r\n\t\t\t<td><a href=\"build.php?id=";
+    echo $this->buildingIndex;
+    echo "&d&qid=";
+    echo $qtask['id'];
+    echo "&k=";
+    echo $this->data['update_key'];
+    echo "\"><img class=\"del\" src=\"assets/x.gif\" title=\"";
+    echo LANGUI_CUSTBU_M_CANCEL;
+    echo "\" alt=\"";
+    echo LANGUI_CUSTBU_M_CANCEL;
+    echo "\"></a></td>\r\n\t\t\t<td>";
+    echo constant( "item_".$qtask['building_id'] );
+    echo " (";
+    echo level_lang;
+    echo " ";
+    echo $this->buildings[$qtask['proc_params']]['level'];
+    echo ")</td>\r\n\t\t\t<td>";
+    echo time_remain_lang;
+    echo " ";
+    echo "<s";
+    echo "pan id=\"timer1\">";
+    echo WebHelper::secondstostring( $qtask['remainingSeconds'] );
+    echo "</span> ";
+    echo time_hour_lang;
+    echo "</td>\r\n\t\t</tr>\r\n\t</tbody>\r\n</table>\r\n";
+}
+else
+{
+    echo "<div id=\"contract\">\r\n<form class=\"demolish_building\" action=\"build.php?id=";
+    echo $this->buildingIndex;
+    echo "\" method=\"post\" style=\"display:inline\">\r\n\t";
+    echo "<s";
+    echo "elect name=\"drbid\" class=\"dropdown\">\r\n\t\t";
+    $i = 19;
+    $_c = sizeof( $this->buildings );
+    while ( $i < $_c )
+    {
+        echo "\t\t<option value=\"";
+        echo $i;
+        echo "\">";
+        echo $i.". ";
+        if ( 0 < $this->buildings[$i]['item_id'] )
+        {
+            echo constant( "item_".$this->buildings[$i]['item_id'] )." ".$this->buildings[$i]['level'];
+        }
+        else
+        {
+            echo LANGUI_CUSTBU_M_EMPTY;
+        }
+        echo "</option>\r\n\t\t";
+        ++$i;
+    }
+    echo "\t</select>\r\n\t";
+if ($this->data['gold_num'] >= 5) {
+?>
+<input class="check" id="troop_escape_active" name="full" value="0" type="checkbox"><b class="none"> 5 <img src="assets/x.gif" class="gold" alt="ذهب" title="ذهب"> التدمير كاملاَ</b>
+<?php
+}
+echo "<input id=\"btn_demolish\" name=\"ok\" class=\"dynamic_img\" type=\"image\" src=\"assets/x.gif\" alt=\"";
+    echo LANGUI_CUSTBU_M_DROPBTN;
+    echo "\">\r\n</form>\r\n</div>\r\n";
+}
+?>
+<?php
+$q = new QueueModel();
+$setp = $q->provider->fetchRow("SELECT last_madel FROM g_settings");
+$lt = $setp['last_madel'];
+$tn = time();
+$yn = ($tn-$lt);
+$awsmh = $GLOBALS['AppConfig']['Game']['awsmh'];
+
+$MB_ha = $this->queueModel->provider->fetchScalar('SELECT MB_ha_nu FROM MB_ha_sq');
+$MB_haw = $this->queueModel->provider->fetchScalar('SELECT MB_ha_nu FROM MB_ha_sq');
+
+$AMB_haw = $this->queueModel->provider->fetchRow( "SELECT id, name, week_attack_points FROM p_players RDER BY week_attack_points DESC LIMIT 5");
+
+$MB_1=($GLOBALS['AppConfig']['Game']['MB_1']);
+$MB_2=($GLOBALS['AppConfig']['Game']['MB_2']);
+$MB_3=($GLOBALS['AppConfig']['Game']['MB_3']);
+$MB_4=($GLOBALS['AppConfig']['Game']['MB_4']);
+
+if ($MB_ha == 1) {$MB_ha = "الهجوم";}
+if ($MB_haw == 1) {$MB_haw = "من يقتل اكثر";}
+if ($MB_ha == 2) {$MB_ha = "الدفاع";}
+if ($MB_haw == 2) {$MB_haw = "من يدافع اكثر";}
+if ($MB_ha == 3) {$MB_ha = "التطوير";}
+if ($MB_haw == 3) {$MB_haw = "من يطور اكثر";}
+if ($MB_ha == 4) {$MB_ha = "النهب";}
+if ($MB_haw == 4) {$MB_haw = "من يسرق اكثر";}
+?>
+<p><hr>
+كل يوم سيكون هناك حدث واكثر اللاعبين جمعا للنقاط سيكون هناك جوائز قيمه من نصيبهم كل يوم ، يتم تغير الحدث وتوزيع الجوائز في 
+<?php echo "<font color='green'><span id='timer1'>".TimeAgo($awsmh-$yn)."</span></font> ساعه/ساعات."; ?>
+<h4>حدث اليوم / <?php echo $MB_ha; ?></h4>
+<?php echo $MB_haw; 
+
+echo "\r\n\r\n<table cellpadding=\"1\" cellspacing=\"1\" id=\"top10_offs\" class=\"top10 row_table_data\">\r\n\t<thead>\r\n\t\t<tr>\r\n\t\t\t<th><a href=\"#\" onclick=\"return showManual(6,";
+    echo $this->selectedTabIndex == 5 ? 0 : 1;
+    echo ");\"><img class=\"help\" src=\"assets/x.gif\" alt=\"";
+    echo STAT_TEXT68;
+    echo "\" title=\"";
+    echo STAT_TEXT68;
+    echo "\"></a></th>\r\n\t\t\t<th colspan=\"3\">";
+    echo STAT_TEXT69;
+    echo "</th>\r\n\t\t</tr>\r\n\t\t<tr>\r\n\t\t\t<td>";
+    echo STAT_TEXT70;
+    echo "</td>\r\n\t\t\t<td>";
+    if ( $this->selectedTabIndex == 5 )
+    {
+        echo STAT_TEXT71;
+    }
+    else
+    {
+        echo STAT_TEXT13;
+    }
+    echo "</td>\r\n\t\t\t";
+echo "\r\n\t\t<td>".STAT_TEXT31."</td></tr>\r\n\t</thead>\r\n\t<tbody>\r\n\t\t";
+
+    
+
+    $_c = 0;
+    while ( $this->top10Result['ATTACK']->next( ) )
+    {
+        ++$_c;
+        echo "\t\t<tr";
+        if ( $this->top10Result['TARGETID'] == $this->top10Result['ATTACK']->row['id'] )
+        {
+            echo " class=\"hl\"";
+            $s = $_c;
+        }
+        echo ">\r\n\t\t\t<td class=\"ra fc\">";
+        echo $_c;
+        echo ".&nbsp;</td>\r\n\t\t\t<td class=\"pla\"><a href=\"";
+
+        if($this->selectedTabIndex == 5)
+            $id = $this->top10Result['ATTACK']->row['id'];
+        else
+            $id = $this->top10Result['ATTACK']->row['id'];
+
+        echo $this->top10Result['URL'].$id;
+        echo "\">";
+        if ( $this->top10Result['ATTACK']->row['color_name'] != '' )
+        {
+        echo "<span style=\"color:".$this->top10Result['ATTACK']->row['color_name'].";\" >";
+        }
+        echo $this->top10Result['ATTACK']->row['name'];
+        if ( $this->top10Result['ATTACK']->row['color_name'] != '' )
+        {
+        echo "</span>";
+        }
+
+        echo "</a></td>";
+echo "\r\n\t\t\t<td class=\"val lc\">";
+        echo WebHelper::fn($this->top10Result['ATTACK']->row['points']);
+        echo "</td>\r\n\t\t";
+echo "</tr>\r\n\t\t";
+    }
+if ($s != '') {
+$core = $s;
+$m = "none";
+}else {
+$core = "?";
+$m = "hl";
+}
+    echo "\t\t <tr>\r\n\t\t\t<td colspan=\"4\" class=\"empty\"></td>\r\n\t\t</tr>\r\n\t \t <tr class=\"own ".$m."\">\r\n\t\t\t<td class=\"ra fc\">".$core."</td>\r\n\t\t\t<td class=\"pla\"><a href=\"";
+
+
+    $id = $this->top10Result['TARGETID'];
+
+    echo $this->top10Result['URL'].$id;
+    echo "\">";
+    echo $this->top10Result['TARGETNAME'];
+    echo "</a></td>\r\n\t\t\t";
+echo "<td class=\"val lc\">";
+    echo WebHelper::fn($this->top10Result['TARGEPOINT_ATTACK'], 1);
+    echo "</td>";
+echo "\r\n\t\t</tr>\r\n\t</tbody>\r\n</table>";
+
+    echo "\r\n\r\n<table cellpadding=\"1\" cellspacing=\"1\" id=\"top10_defs\" class=\"top10 row_table_data\">\r\n\t<thead>\r\n\t\t<tr>\r\n\t\t\t<th><a href=\"#\" onclick=\"return showManual(6,";
+    echo $this->selectedTabIndex == 5 ? 0 : 1;
+    echo ");\"><img class=\"help\" src=\"assets/x.gif\" alt=\"";
+    echo STAT_TEXT68;
+    echo "\" title=\"";
+    echo STAT_TEXT68;
+    echo "\"></a></th>\r\n\t\t\t<th colspan=\"3\">";
+    echo STAT_TEXT72;
+    echo "</th>\r\n\t\t</tr>\r\n\t\t<tr>\r\n\t\t\t<td>";
+    echo STAT_TEXT70;
+    echo "</td>\r\n\t\t\t<td>";
+    if ( $this->selectedTabIndex == 5 )
+    {
+        echo STAT_TEXT71;
+    }
+    else
+    {
+        echo STAT_TEXT13;
+    }
+    echo "</td>\r\n\t\t\t";
+if ($this->selectedTabIndex == 5) {
+}
+echo "<td>".STAT_TEXT31."</td>\r\n\t\t</tr>\r\n\t</thead>\r\n\t<tbody>\r\n\t\t";
+    $_c = 0;
+    while ( $this->top10Result['DEFENSE']->next( ) )
+    {
+        ++$_c;
+        echo "\t\t<tr";
+        if ( $this->top10Result['TARGETID'] == $this->top10Result['DEFENSE']->row['id'] )
+        {
+            echo " class=\"hl\"";
+        $s1 = $_c;
+}
+        echo ">\r\n\t\t\t<td class=\"ra fc\">";
+        echo $_c;
+        echo ".&nbsp;</td>\r\n\t\t\t<td class=\"pla\"><a href=\"";
+
+
+        $id = $this->top10Result['DEFENSE']->row['id'];
+
+        echo $this->top10Result['URL'].$id;
+        echo "\">";
+        if ( $this->top10Result['DEFENSE']->row['color_name'] != '' )
+        {
+        echo "<span style=\"color:".$this->top10Result['DEFENSE']->row['color_name'].";\" >";
+        }
+        echo $this->top10Result['DEFENSE']->row['name'];
+        if ( $this->top10Result['DEFENSE']->row['color_name'] != '' )
+        {
+        echo "</span>";
+        }        echo "</a></td>\r\n\t\t\t";
+
+
+echo "<td class=\"val lc\">";
+        echo WebHelper::fn($this->top10Result['DEFENSE']->row['points']);
+        echo "</td>\r\n\t\t</tr>\r\n\t\t";
+    }
+if ($s1 != '') {
+$core = $s1;
+$m = "none";
+}else {
+$core = "?";
+$m = "hl";
+}
+    echo "\t\t <tr>\r\n\t\t\t<td colspan=\"4\" class=\"empty\"></td>\r\n\t\t</tr>\r\n\t \t <tr class=\"own ".$m."\">\r\n\t\t\t<td class=\"ra fc\">".$core."</td>\r\n\t\t\t<td class=\"pla\"><a href=\"";
+
+
+    $id = $this->top10Result['TARGETID'];
+
+    echo $this->top10Result['URL'].$id;
+    echo "\">";
+    echo $this->top10Result['TARGETNAME'];
+    echo "</a></td>\r\n\t\t\t";
+echo "<td class=\"val lc\">";
+    echo WebHelper::fn($this->top10Result['TARGEPOINT_DEFENSE'], 1);
+    echo "</td>\r\n\t\t</tr>\r\n\t</tbody>\r\n</table>\r\n<div class=\"clear\"></div>\r\n<table cellpadding=\"1\" cellspacing=\"1\" id=\"top10_climbers\" class=\"top10 row_table_data\">\r\n\t<thead>\r\n\t\t<tr>\r\n\t\t\t<th><a href=\"#\" onclick=\"return showManual(6,";
+    echo $this->selectedTabIndex == 5 ? 0 : 1;
+    echo ");\"><img class=\"help\" src=\"assets/x.gif\" alt=\"";
+    echo STAT_TEXT68;
+    echo "\" title=\"";
+    echo STAT_TEXT68;
+    echo "\"></a></th>\r\n\t\t\t<th colspan=\"3\">";
+    echo STAT_TEXT73;
+    echo "</th>\r\n\t\t</tr>\r\n\t\t<tr>\r\n\t\t\t<td>";
+    echo STAT_TEXT70;
+    echo "</td>\r\n\t\t\t<td>";
+	?>
